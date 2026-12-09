@@ -1,207 +1,114 @@
-//Variável que mantém o estado visível do carrinho
-var carritoVisible = false;
+// Carrinho da pizzaria Borda De Ouro (projeto fictício / TCC).
+// Os preços vêm do atributo data-preco de cada produto (em reais)
+// e os valores são formatados em pt-BR (R$).
 
+const formatarPreco = (valor) =>
+    valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-// Todos os elementos da página sejam carregados para executar o script
-if (document.readyState == 'loading') {
-    document.addEventListener('DOMContentLoaded', ready)
-} else {
-    ready();
+const carrinhoItens = document.getElementById('carrinho-itens');
+const carrinhoVazio = document.getElementById('carrinho-vazio');
+const precoTotalEl = document.getElementById('carrinho-preco-total');
+const btnFinalizar = document.getElementById('btn-finalizar');
+const mensagemPedido = document.getElementById('mensagem-pedido');
+const contadorCarrinho = document.getElementById('contador-carrinho');
+
+function atualizarCarrinho() {
+    const itens = carrinhoItens.querySelectorAll('.carrinho-item');
+    let total = 0;
+    let quantidadeTotal = 0;
+
+    itens.forEach((item) => {
+        const preco = parseFloat(item.dataset.preco);
+        const quantidade = parseInt(item.querySelector('.carrinho-item-qtd').value, 10);
+        total += preco * quantidade;
+        quantidadeTotal += quantidade;
+    });
+
+    precoTotalEl.innerText = formatarPreco(total);
+    contadorCarrinho.innerText = String(quantidadeTotal);
+    carrinhoVazio.style.display = itens.length === 0 ? 'block' : 'none';
+    btnFinalizar.disabled = itens.length === 0;
 }
 
-function ready() {
+function adicionarAoCarrinho(produto) {
+    const id = produto.dataset.id;
+    const nome = produto.querySelector('.produto-nome').innerText;
+    const preco = parseFloat(produto.dataset.preco);
+    const imagemSrc = produto.querySelector('.produto-img').src;
+    const imagemAlt = produto.querySelector('.produto-img').alt;
 
-    // Adicionar funcionalidade aos botões de remoção do carrinho
-    var botonesEliminarItem = document.getElementsByClassName('btn-eliminar');
-    for (var i = 0; i < botonesEliminarItem.length; i++) {
-        var button = botonesEliminarItem[i];
-        button.addEventListener('click', eliminarItemCarrito);
+    // Itens com o mesmo nome (ex.: pizza e esfiha de frango) são
+    // produtos diferentes: a comparação é pelo id, não pelo nome.
+    const jaNoCarrinho = carrinhoItens.querySelector(`.carrinho-item[data-id="${id}"]`);
+    if (jaNoCarrinho) {
+        const inputQtd = jaNoCarrinho.querySelector('.carrinho-item-qtd');
+        inputQtd.value = parseInt(inputQtd.value, 10) + 1;
+        atualizarCarrinho();
+        return;
     }
 
-    //Adiciona funcionalidade ao botão adicionar quantidade
-    var botonesSumarCantidad = document.getElementsByClassName('sumar-cantidad');
-    for (var i = 0; i < botonesSumarCantidad.length; i++) {
-        var button = botonesSumarCantidad[i];
-        button.addEventListener('click', sumarCantidad);
-    }
-
-    //Agrego funcionalidad al buton restar cantidad
-    var botonesRestarCantidad = document.getElementsByClassName('restar-cantidad');
-    for (var i = 0; i < botonesRestarCantidad.length; i++) {
-        var button = botonesRestarCantidad[i];
-        button.addEventListener('click', restarCantidad);
-    }
-
-
-    //Adiciona funcionalidade ao botão de subtrair quantidade
-    var botonesAgregarAlCarrito = document.getElementsByClassName('boton-item');
-    for (var i = 0; i < botonesAgregarAlCarrito.length; i++) {
-        var button = botonesAgregarAlCarrito[i];
-        button.addEventListener('click', agregarAlCarritoClicked);
-    }
-
-    //Adicionamos funcionalidade ao botão de compra
-    document.getElementsByClassName('btn-pagar')[0].addEventListener('click', pagarClicked)
-}
-
-//Removemos todos os itens do carrinho e ocultamos
-function pagarClicked() {
-    alert("Gracias por la compra");
-    //Elimino todos los elmentos del carrito
-    var carritoItems = document.getElementsByClassName('carrito-items')[0];
-    while (carritoItems.hasChildNodes()) {
-        carritoItems.removeChild(carritoItems.firstChild)
-    }
-    actualizarTotalCarrito();
-    ocultarCarrito();
-}
-
-//Função que controla o botão adicionar ao carrinho clicado
-function agregarAlCarritoClicked(event) {
-    var button = event.target;
-    var item = button.parentElement;
-    var titulo = item.getElementsByClassName('titulo-item')[0].innerText;
-    var precio = item.getElementsByClassName('precio-item')[0].innerText;
-    var imagenSrc = item.getElementsByClassName('img-item')[0].src;
-    console.log(imagenSrc);
-
-    agregarItemAlCarrito(titulo, precio, imagenSrc);
-
-    hacerVisibleCarrito();
-}
-
-
-//Função que deixa o carrinho visível
-function hacerVisibleCarrito() {
-    carritoVisible = true;
-    var carrito = document.getElementsByClassName('carrito')[0];
-    carrito.style.marginRight = '0';
-    carrito.style.opacity = '1';
-
-    var items = document.getElementsByClassName('contenedor-items')[0];
-    items.style.width = '60%';
-}
-
-//Função que adiciona um item ao carrinho
-function agregarItemAlCarrito(titulo, precio, imagenSrc) {
-    var item = document.createElement('div');
-    item.classList.add = ('item');
-    var itemsCarrito = document.getElementsByClassName('carrito-items')[0];
-
-    //controlamos que el item que intenta ingresar no se encuentre en el carrito
-    var nombresItemsCarrito = itemsCarrito.getElementsByClassName('carrito-item-titulo');
-    for (var i = 0; i < nombresItemsCarrito.length; i++) {
-        if (nombresItemsCarrito[i].innerText == titulo) {
-            alert("El item ya se encuentra en el carrito");
-            return;
-        }
-    }
-
-    var itemCarritoContenido = `
-        <div class="carrito-item">
-            <img src="${imagenSrc}" width="80px" alt="">
-            <div class="carrito-item-detalles">
-                <span class="carrito-item-titulo">${titulo}</span>
-                <div class="selector-cantidad">
-                    <i class="fa-solid fa-minus restar-cantidad"></i>
-                    <input type="text" value="1" class="carrito-item-cantidad" disabled>
-                    <i class="fa-solid fa-plus sumar-cantidad"></i>
-                </div>
-                <span class="carrito-item-precio">${precio}</span>
+    const item = document.createElement('div');
+    item.className = 'carrinho-item';
+    item.dataset.id = id;
+    item.dataset.preco = String(preco);
+    item.innerHTML = `
+        <img src="${imagemSrc}" width="72" height="72" alt="${imagemAlt}">
+        <div class="carrinho-item-detalhes">
+            <span class="carrinho-item-titulo">${nome}</span>
+            <div class="seletor-quantidade">
+                <i class="fa-solid fa-minus diminuir-qtd" role="button" aria-label="Diminuir quantidade"></i>
+                <input type="text" value="1" class="carrinho-item-qtd" aria-label="Quantidade" disabled>
+                <i class="fa-solid fa-plus aumentar-qtd" role="button" aria-label="Aumentar quantidade"></i>
             </div>
-            <button class="btn-eliminar">
-                <i class="fa-solid fa-trash"></i>
-            </button>
+            <span class="carrinho-item-preco">${formatarPreco(preco)}</span>
         </div>
-    `
-    item.innerHTML = itemCarritoContenido;
-    itemsCarrito.append(item);
+        <button class="btn-remover" type="button" aria-label="Remover ${nome} do carrinho">
+            <i class="fa-solid fa-trash"></i>
+        </button>
+    `;
+    carrinhoItens.appendChild(item);
 
-    //Adicionando a funcionalidade de exclusão ao novo item
-    item.getElementsByClassName('btn-eliminar')[0].addEventListener('click', eliminarItemCarrito);
+    item.querySelector('.btn-remover').addEventListener('click', () => {
+        item.remove();
+        atualizarCarrinho();
+    });
+    item.querySelector('.diminuir-qtd').addEventListener('click', () => {
+        const inputQtd = item.querySelector('.carrinho-item-qtd');
+        const novaQtd = parseInt(inputQtd.value, 10) - 1;
+        if (novaQtd >= 1) {
+            inputQtd.value = novaQtd;
+            atualizarCarrinho();
+        } else {
+            item.remove();
+            atualizarCarrinho();
+        }
+    });
+    item.querySelector('.aumentar-qtd').addEventListener('click', () => {
+        const inputQtd = item.querySelector('.carrinho-item-qtd');
+        inputQtd.value = parseInt(inputQtd.value, 10) + 1;
+        atualizarCarrinho();
+    });
 
-    //Adicionando a funcionalidade para subtrair quantidade do novo item
-    var botonRestarCantidad = item.getElementsByClassName('restar-cantidad')[0];
-    botonRestarCantidad.addEventListener('click', restarCantidad);
-
-    //Adicionando a funcionalidade para adicionar quantidade do novo item
-    var botonSumarCantidad = item.getElementsByClassName('sumar-cantidad')[0];
-    botonSumarCantidad.addEventListener('click', sumarCantidad);
-
-    //Atualizando o total
-    actualizarTotalCarrito();
+    atualizarCarrinho();
 }
 
-//Aumenta a quantidade do elemento selecionado em um
-function sumarCantidad(event) {
-    var buttonClicked = event.target;
-    var selector = buttonClicked.parentElement;
-    console.log(selector.getElementsByClassName('carrito-item-cantidad')[0].value);
-    var cantidadActual = selector.getElementsByClassName('carrito-item-cantidad')[0].value;
-    cantidadActual++;
-    selector.getElementsByClassName('carrito-item-cantidad')[0].value = cantidadActual;
-    actualizarTotalCarrito();
+function finalizarPedido() {
+    carrinhoItens.innerHTML = '';
+    atualizarCarrinho();
+    mensagemPedido.hidden = false;
+    document.getElementById('carrinho').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    window.setTimeout(() => {
+        mensagemPedido.hidden = true;
+    }, 8000);
 }
 
-//Subtrai a quantidade do elemento selecionado por um
-function restarCantidad(event) {
-    var buttonClicked = event.target;
-    var selector = buttonClicked.parentElement;
-    console.log(selector.getElementsByClassName('carrito-item-cantidad')[0].value);
-    var cantidadActual = selector.getElementsByClassName('carrito-item-cantidad')[0].value;
-    cantidadActual--;
-    if (cantidadActual >= 1) {
-        selector.getElementsByClassName('carrito-item-cantidad')[0].value = cantidadActual;
-        actualizarTotalCarrito();
-    }
-}
+document.querySelectorAll('.btn-adicionar').forEach((botao) => {
+    botao.addEventListener('click', () => {
+        mensagemPedido.hidden = true;
+        adicionarAoCarrinho(botao.closest('.produto'));
+    });
+});
 
-//Exclui o item selecionado do carrinho
-function eliminarItemCarrito(event) {
-    var buttonClicked = event.target;
-    buttonClicked.parentElement.parentElement.remove();
-    //Atualiza o total do carrinho
-    actualizarTotalCarrito();
+btnFinalizar.addEventListener('click', finalizarPedido);
 
-    // A função a seguir verifica se há itens no carrinho
-    //Se não houver eu excluo o carrinho
-    ocultarCarrito();
-}
-
-
-//Função que controla se há itens no carrinho. Se não houver carrinho oculto.
-function ocultarCarrito() {
-    var carritoItems = document.getElementsByClassName('carrito-items')[0];
-    if (carritoItems.childElementCount == 0) {
-        var carrito = document.getElementsByClassName('carrito')[0];
-        carrito.style.marginRight = '-100%';
-        carrito.style.opacity = '0';
-        carritoVisible = false;
-
-        var items = document.getElementsByClassName('contenedor-items')[0];
-        items.style.width = '100%';
-    }
-}
-
-//Atualizado o total do carrinho
-function actualizarTotalCarrito() {
-    //selecione o contêiner do carrinho
-    var carritoContenedor = document.getElementsByClassName('carrito')[0];
-    var carritoItems = carritoContenedor.getElementsByClassName('carrito-item');
-    var total = 0;
-    //analizando cada item do carrinho para atualizar o total
-    for (var i = 0; i < carritoItems.length; i++) {
-        var item = carritoItems[i];
-        var precioElemento = item.getElementsByClassName('carrito-item-precio')[0];
-        //removemos o símbolo do peso e a vírgula dos milésimos.
-        var precio = parseFloat(precioElemento.innerText.replace('$', '').replace('.', ''));
-        var cantidadItem = item.getElementsByClassName('carrito-item-cantidad')[0];
-        console.log(precio);
-        var cantidad = cantidadItem.value;
-        total = total + (precio * cantidad);
-    }
-    total = Math.round(total * 100) / 100;
-
-    document.getElementsByClassName('carrito-precio-total')[0].innerText = '$' + total.toLocaleString("es") + ",00";
-
-}
+atualizarCarrinho();

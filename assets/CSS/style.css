@@ -1,6 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,200;0,300;0,400;1,100;1,200;1,300;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
 
-/* Estilizaçõa da pagina inteira*/
+/* ============================================================
+   Borda De Ouro — Pizzaria (projeto fictício / TCC)
+   Paleta: escuro #1f1e1f + amarelo #ffc506 | Fonte: Noto Sans
+   ============================================================ */
+
+:root {
+    --bg: #1f1e1f;
+    --bg-escuro: #141313;
+    --superficie: #2a2929;
+    --amarelo: #ffc506;
+    --amarelo-escuro: #e0a800;
+    --texto: #f5f5f5;
+    --texto-suave: #b1b1b1;
+    --borda: #3a3939;
+    --raio: 12px;
+    --largura-max: 1200px;
+    --espaco-secao: clamp(4rem, 8vw, 7rem);
+    /* Escala tipográfica consistente */
+    --texto-h1: clamp(2.8rem, 6vw, 4.8rem);
+    --texto-h2: clamp(2.2rem, 4vw, 3.2rem);
+    --texto-h3: clamp(1.8rem, 2.5vw, 2.2rem);
+    --texto-base: 1.6rem;
+    --texto-pequeno: 1.4rem;
+}
 
 * {
     margin: 0;
@@ -12,393 +35,452 @@
     text-decoration: none;
 }
 
-/* Estilização do body*/
-
 html {
-    width: 100vw;
-    height: 100vh;
     font-size: 62.5%;
     font-family: 'Noto Sans', sans-serif;
     overflow-x: hidden;
     scroll-behavior: smooth;
 }
 
-/* MENU */
+body {
+    background-color: var(--bg);
+    color: var(--texto);
+    font-size: var(--texto-base);
+    line-height: 1.6;
+}
 
+img {
+    max-width: 100%;
+    display: block;
+}
 
+a {
+    color: inherit;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.cabecalho {
+    width: 100%;
+    background-color: rgba(31, 30, 31, 0.97);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--borda);
+}
 
 .content {
-    width: 100vw;
-    height: 70px;
+    max-width: var(--largura-max);
+    height: 72px;
+    margin: 0 auto;
+    padding: 0 2.4rem;
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-    background-color: #1f1e1f;
-    position: fixed;
-    padding-left: 30rem;
+    gap: 2rem;
 }
 
 .logo {
-    width: 70px;
-    height: auto;
-    cursor: pointer;
     display: flex;
     align-items: center;
-    padding-right: 20px;
+    gap: 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
 }
-
-
-.logo h3 {
-    color: white;
-    font-size: 1.6rem;
-    text-wrap: nowrap;
-}
-
 
 .logo img {
-    width: 100%;
-    height: 100%;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.logo h3 {
+    color: var(--texto);
+    font-size: 1.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.logo h3 span {
+    color: var(--amarelo);
 }
 
 .content .list-menu {
-    width: 600px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 0.4rem;
 }
 
 .content .list-menu li a {
-    padding-top: 3rem;
-    padding-bottom: 2rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    color: rgb(255, 255, 255);
-    font-size: 1.8rem;
+    padding: 1rem 1.2rem;
+    color: var(--texto);
+    font-size: 1.5rem;
     text-transform: uppercase;
     font-weight: 500;
-    transition: all 200ms ease-in;
+    letter-spacing: 0.04em;
+    border-bottom: 3px solid transparent;
+    transition: color 200ms ease-in, border-color 200ms ease-in, background-color 200ms ease-in;
 }
 
 .content .list-menu li a:hover {
     background-color: #333333;
-    border-bottom: 4px solid #ffc506;
-    color: #ffc506;
+    border-bottom-color: var(--amarelo);
+    color: var(--amarelo);
 }
 
-/* Primeira Seção */
+.menu-toggle {
+    display: none;
+    width: 40px;
+    height: 30px;
+    cursor: pointer;
+    background: none;
+}
+
+.menu-toggle .one,
+.menu-toggle .two,
+.menu-toggle .three {
+    width: 100%;
+    height: 3px;
+    background-color: var(--texto);
+    margin: 6px auto;
+    transition-duration: 0.4s;
+    border-radius: 2px;
+}
+
+/* ---------- Seção principal (hero) ---------- */
 
 .first-section {
-    height: 100vh;
-    width: 100vw;
-    background-image: linear-gradient(rgba(29, 29, 29, 0.8), rgba(29, 29, 29, 0.8)), url('/assets/imagens/Index.Img/fundopizza.jpg');
-    background-position: center center;
+    min-height: 100vh;
+    padding: calc(72px + 4rem) 2.4rem 6rem;
+    background-image: linear-gradient(rgba(20, 19, 19, 0.82), rgba(20, 19, 19, 0.82)), url('../imagens/Index.Img/fundopizza.jpg');
+    background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    background-position-y: 50px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    text-align: center;
 }
 
-.first-section .conteudo-principal {
+.conteudo-principal {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
+    max-width: 900px;
 }
 
 .first-section h1 {
-    color: #ffc506;
-    font-size: 6rem;
+    color: var(--amarelo);
+    font-size: var(--texto-h1);
+    font-weight: 800;
+    line-height: 1.15;
     text-transform: uppercase;
-    margin-bottom: 1rem;
-    font-family: 'Noto Sans', sans-serif;
+    margin-bottom: 1.6rem;
 }
 
 .first-section h2 {
-    color: rgb(177, 177, 177);
-    font-size: 3rem;
+    color: var(--texto-suave);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
     font-weight: 400;
     text-transform: uppercase;
-    font-family: 'Noto Sans', sans-serif;
-    margin-bottom: 3rem;
-}
-
-.btn button {
-    width: 230px;
-    height: 60px;
-    cursor: pointer;
-    text-transform: uppercase;
-    background-color: #ffc506;
-    border-radius: 10px;
-    color: black;
-    font-weight: 700;
-    transition: all 400ms ease-in;
-    margin-top: 5rem;
-}
-
-.btn button:hover {
-    border: 1px solid #ffc506;
-    background-color: transparent;
-    color: #ffc506;
+    letter-spacing: 0.05em;
+    margin-bottom: 3.2rem;
 }
 
 .btn {
-    width: 480px;
     display: flex;
-    justify-content: space-between;
-
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.6rem;
 }
 
-/* Cardápio */
-
-.cardapio {
-    width: 100vw;
-    display: flex;
-    flex-direction: column;
+.btn a {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-image: linear-gradient(rgba(12, 12, 12, 0.8), rgba(15, 15, 15, 0.8)), url(/assets/imagens/Index.Img/cardapio.jpg);
-    background-position: center center;
+    min-width: 230px;
+    padding: 1.6rem 2.4rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background-color: var(--amarelo);
+    border: 1px solid var(--amarelo);
+    border-radius: 10px;
+    color: #141313;
+    transition: all 300ms ease-in;
+}
+
+.btn a:hover {
+    background-color: transparent;
+    color: var(--amarelo);
+}
+
+.btn a.secundario {
+    background-color: transparent;
+    color: var(--texto);
+    border-color: var(--texto);
+}
+
+.btn a.secundario:hover {
+    border-color: var(--amarelo);
+    color: var(--amarelo);
+}
+
+/* ---------- Títulos de seção ---------- */
+
+.titulo-secao {
+    font-size: var(--texto-h2);
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 1.2rem;
+}
+
+.subtitulo-secao {
+    color: var(--texto-suave);
+    font-size: 1.7rem;
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 4rem;
+}
+
+/* ---------- Sobre nós ---------- */
+
+.sobre-nos {
+    background-color: var(--bg);
+    padding: var(--espaco-secao) 2.4rem;
+}
+
+.main {
+    max-width: var(--largura-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.8rem;
+    align-items: center;
+}
+
+.contentsobre h2 {
+    font-size: var(--texto-h2);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+}
+
+.contentsobre h2 span {
+    color: var(--amarelo);
+}
+
+.contentsobre p {
+    color: var(--texto-suave);
+    font-size: 1.7rem;
+    line-height: 1.7;
+}
+
+.img-cozinha img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--raio);
+    border: 2px solid var(--borda);
+}
+
+/* ---------- Cardápio em destaque ---------- */
+
+.cardapio-destaque {
+    padding: var(--espaco-secao) 2.4rem;
+    background-image: linear-gradient(rgba(12, 12, 12, 0.85), rgba(15, 15, 15, 0.85)), url('../imagens/Index.Img/cardapio.jpg');
+    background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
 }
 
-.cardapio h2 {
-    font-size: 5rem;
-    color: #e6e6e6;
-    text-transform: uppercase;
-}
-
 .itens-cardapio {
-    width: 80%;
-    margin-top: 2rem;
-    margin-bottom: 2rem;
+    max-width: var(--largura-max);
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 550px));
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.4rem;
 }
 
-.itens-cardapio .info {
-    background-color: rgb(221, 221, 221);
-    border: none;
+.card-destaque {
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
+    transition: transform 250ms ease, border-color 250ms ease;
 }
 
-.itens-cardapio .info h3 {
-    font-size: 1.8rem;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-    text-decoration: underline;
+.card-destaque:hover {
+    transform: translateY(-4px);
+    border-color: var(--amarelo);
 }
 
-.itens-cardapio .info h4 {
-    font-size: 1.4rem;
-    text-transform: uppercase;
-    margin-bottom: 0.6rem;
-    display: grid;
-    justify-content: center;
-    align-items: center;
-    grid-template-columns: 150px 150px;
-    margin-left: 6rem;
-}
-
-.itens-cardapio .info h4 span {
-    font-size: 1.6rem;
-    color: #585858;
-    margin-left: 1.5rem;
-    text-decoration: underline;
-}
-
-.itens-cardapio div {
-    background-color: #5e5252;
-    box-shadow: 0px 0px 4px 1px;
-}
-
-.itens-cardapio img {
+.card-destaque img {
     width: 100%;
     height: 200px;
+    object-fit: cover;
+    background-color: #fff;
 }
 
-.itens-cardapio .info .pedir {
-    width: 200px;
-    height: 35px;
-    margin-top: 0.5rem;
-    background-color: #ffc506;
-    border-radius: 5px;
-    text-transform: uppercase;
-    cursor: pointer;
-    color: rgb(0, 0, 0);
-    transition: all 200ms ease-in;
-}
-
-.itens-cardapio .info .pedir:hover {
-    background-color: #5e5252;
-    color: rgb(255, 255, 255);
-}
-
-/* Sobre nós */
-
-.sobre-nos {
-    background-color: #1f1e1f;
-    width: 100%;
-    padding-bottom: 5rem;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.contentsobre {
-
+.card-destaque .info {
+    padding: 2rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    gap: 0.8rem;
+    flex: 1;
 }
 
-.main {
-
-    display: flex;
-    justify-content: space-between;
+.card-destaque h3 {
+    font-size: 2rem;
+    text-transform: uppercase;
 }
 
-.sobre-nos img {
-    width: 400px;
-    height: 400px;
-    margin-top: 10rem;
-    margin-left: 10rem;
-    border: 2px solid rgb(155, 155, 155);
+.card-destaque p {
+    color: var(--texto-suave);
+    font-size: 1.5rem;
+    flex: 1;
 }
 
-.contentsobre h2 {
-    font-size: 6rem;
-    margin-bottom: 1rem;
-    font-family: 'Noto Sans', sans-serif;
+.card-destaque .preco {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--amarelo);
 }
 
-.contentsobre p {
+.card-destaque .pedir {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 1.2rem 2rem;
+    background-color: var(--amarelo);
+    border-radius: 8px;
+    text-transform: uppercase;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #141313;
     text-align: center;
-    font-size: 1.8rem;
-    width: 600px;
+    transition: background-color 200ms ease-in;
 }
+
+.card-destaque .pedir:hover {
+    background-color: var(--amarelo-escuro);
+}
+
+.ver-cardapio {
+    display: block;
+    width: max-content;
+    margin: 4rem auto 0;
+    padding: 1.4rem 3.2rem;
+    border: 1px solid var(--amarelo);
+    border-radius: 10px;
+    color: var(--amarelo);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: background-color 200ms ease-in, color 200ms ease-in;
+}
+
+.ver-cardapio:hover {
+    background-color: var(--amarelo);
+    color: #141313;
+}
+
+/* ---------- Contatos ---------- */
 
 .contatos {
-    width: 100%;
-    background-color: #1f1e1f;
-    display: flex;
-    flex-direction: column;
-    justify-content: Center;
-    align-items: center;
-    font-size: 1.8rem;
-    color: white;
-    padding-bottom: 4rem;
-}
-
-.contatos h3 {
-    font-size: 6rem;
-    margin-bottom: 3rem;
-    font-family: 'Noto Sans', sans-serif;
+    background-color: var(--bg);
+    padding: var(--espaco-secao) 2.4rem 5rem;
+    text-align: center;
 }
 
 .contatos-secao {
-    width: 650px;
+    max-width: 720px;
+    margin: 0 auto;
     display: flex;
-    justify-content: space-between;
-    font-size: 2rem;
-}
-
-.contatos-secao i {
-    margin-right: 1rem;
-
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.6rem 4rem;
+    font-size: 1.8rem;
 }
 
 .contatos-secao div {
-    cursor: pointer;
-}
-
-.contatos-secao div:hover {
-    color: #ffc506;
-}
-
-footer {
-    height: 25px;
-    background-color: #000000;
-    color: rgb(255, 255, 255);
-    font-size: 1.4rem;
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 1rem;
 }
 
-@media (max-width: 1200px) {
+.contatos-secao i {
+    color: var(--amarelo);
+}
+
+.contatos-secao a:hover {
+    color: var(--amarelo);
+}
+
+.aviso-ficticio {
+    max-width: 720px;
+    margin: 3.2rem auto 0;
+    color: var(--texto-suave);
+    font-size: 1.4rem;
+}
+
+/* ---------- Rodapé ---------- */
+
+footer {
+    background-color: #000000;
+    color: var(--texto-suave);
+    font-size: 1.4rem;
+    padding: 2.4rem;
+    text-align: center;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: var(--amarelo);
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 1024px) {
     .main {
-        display: block;
-
+        grid-template-columns: 1fr;
+        gap: 3.2rem;
     }
 
-    .sobre-nos img {
-        width: 600px;
-        margin-left: -2px;
+    .img-cozinha img {
+        max-width: 560px;
+        margin: 0 auto;
     }
-
-}
-
-@media (max-width: 980px) {
-
-    html {
-        font-size: 50%;
-    }
-
 }
 
 @media (max-width: 870px) {
-    .content {
-        justify-content: space-between;
-        padding: 0px 40px;
-    }
-
     .content .list-menu {
         display: none;
     }
 
-    .one,
-    .two,
-    .three {
-        width: 100%;
-        height: 4px;
-        background-color: white;
-        margin: 6px auto;
-        transition-duration: 0.5s;
-    }
-
     .menu-toggle {
-        width: 40px;
-        height: 30px;
-
-
+        display: block;
     }
 
     .content.on {
-        position: absolute;
+        position: fixed;
         top: 0;
         left: 0;
-        width: 100vw;
+        width: 100%;
         height: 100vh;
-        background-color: #1f1e1f;
+        background-color: var(--bg);
         z-index: 10;
-
-        display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
+        gap: 3.2rem;
     }
 
     .content.on .logo {
@@ -407,30 +489,23 @@ footer {
 
     .content.on .menu-toggle {
         position: absolute;
-        right: 40px;
-        top: 20px;
+        right: 2.4rem;
+        top: 2rem;
     }
 
     .content.on .list-menu {
-        display: block;
-
-    }
-
-    .content.on .list-menu li {
-        text-align: center;
         display: flex;
-        justify-content: center;
-
+        flex-direction: column;
+        align-items: center;
+        gap: 1.6rem;
     }
 
     .content.on .list-menu li a {
-        font-size: 4rem;
-        display: block;
+        font-size: 2.4rem;
     }
 
-
     .content.on .menu-toggle .one {
-        transform: rotate(45deg) translate(8px, -7px);
+        transform: rotate(45deg) translate(7px, 7px);
     }
 
     .content.on .menu-toggle .two {
@@ -438,84 +513,25 @@ footer {
     }
 
     .content.on .menu-toggle .three {
-        transform: rotate(-45deg) translate(20px, -6px);
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+}
+
+@media (max-width: 640px) {
+    .btn a {
+        width: 100%;
+        min-width: 0;
     }
 
     .contatos-secao {
-        display: block;
-        text-align: center;
-        font-size: 2rem;
-
-    }
-
-    .contatos-secao div {
-        margin: 2rem;
-
-    }
-
-}
-
-
-@media (max-width: 720px) {
-    .conteudo-principal h1 {
-        width: 350px;
-        text-align: center;
-    }
-}
-
-@media (max-width: 645px) {
-    .sobre-nos img {
-        width: 400px;
-        margin-left: 10px;
-    }
-
-    .contentsobre p {
-        text-align: center;
-        width: 400px;
-    }
-
-    .btn {
         flex-direction: column;
-        justify-content: center;
         align-items: center;
-    }
-
-    .contatos-secao {
-        width: 200px;
-
-    }
-
-    .conteudo-principal h2 {
-        width: 200px;
-        text-align: center;
-    }
-
-    .btn {
-        width: 150px;
+        gap: 1.6rem;
     }
 }
 
-@media (max-width: 399px) {
-
-    .conteudo-principal h1 {
-        font-size: 3rem;
+@media (max-width: 400px) {
+    .logo h3 {
+        font-size: 1.6rem;
     }
-
-    .conteudo-principal h2 {
-        font-size: 2rem;
-    }
-
-
-    .sobre-nos img {
-        width: 300px;
-        height: auto;
-        margin-left: 10px;
-    }
-
-    .contentsobre p {
-        text-align: center;
-        width: 200px;
-    }
-
-
 }
